@@ -24,13 +24,16 @@ const organization = {
   logo: `${baseUrl}/brand/cozy-digital-logo.png`,
   image: `${baseUrl}/og-image.png`,
   description:
-    "Cozy Digital helps service businesses improve their overall digital presence: websites and landing pages, brand messaging, content and social presence, short-form and AI-assisted video, booking and lead systems, follow-up and automation, local search and AI visibility, and analytics. AI search (GEO) optimization is offered as one part of that complete system.",
-  slogan: "Improve how customers find you, understand you, trust you, and take action online.",
+    "Cozy Digital helps businesses improve operations through practical AI implementation, workflow automation, custom business software, websites and landing pages, booking and lead systems, content and AI-assisted video, local search visibility, and analytics.",
+  slogan: "Better systems. Less busywork.",
   sameAs: [
     "https://www.instagram.com/cozydig1tal/",
     "https://www.facebook.com/profile.php?id=61588838257133",
   ],
   knowsAbout: [
+    "Business process automation",
+    "Custom business software",
+    "AI implementation",
     "Web design",
     "Conversion optimization",
     "Local SEO",

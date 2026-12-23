@@ -29,8 +29,8 @@ const fraunces = Fraunces({
 // This is the only measurement ID the site should ever report to.
 const GA_MEASUREMENT_ID = "G-QJ7R8893NF";
 
-const description = "Website design, development, and AI video production by Quincy and Kayson. Explore the work and talk directly with the founders of Cozy Digital.";
-const siteTitle = "Website Design & AI Video | Cozy Digital";
+const description = "AI implementation, workflow automation, custom websites and software, and AI video production by Quincy and Kayson. Work directly with the founders of Cozy Digital.";
+const siteTitle = "AI & Business Systems | Cozy Digital";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cozydigital.org"),

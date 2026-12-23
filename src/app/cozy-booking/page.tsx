@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 const consultationSteps = [
-  "We look at your current website, social presence, and online offer.",
-  "We point out where people may be losing interest before they buy, book, or reach out.",
-  "We recommend the cleanest next step, with no pressure and no confusing package pitch.",
+  "We look at how your team works today, including the tools you already use.",
+  "We identify recurring work, missed handoffs, and places where AI or automation could help.",
+  "We recommend a practical first step, whether it is a process change, a website, or a custom tool.",
 ];
 
 const bookingUrl = "https://calendar.app.google/2hbWWV2uCPaJrqFU7";
@@ -32,10 +32,10 @@ export default function CozyBookingPage() {
             Free Consultation
           </p>
           <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl">
-            Book a Cozy Digital growth consultation.
+            Let’s make your business work better.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            This page is for brands that want more traction online: clearer pages, stronger content, and a smoother path from attention to sales.
+            Bring one workflow that takes too much time. We’ll help you map it and decide where AI, automation, a website, or a simpler process could help.
           </p>
         </div>
       </section>
@@ -43,7 +43,7 @@ export default function CozyBookingPage() {
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-400">What happens on the call</p>
-          <h2 className="text-2xl font-bold text-white">A simple strategy call for growing online.</h2>
+          <h2 className="text-2xl font-bold text-white">A practical strategy call about your business.</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {consultationSteps.map((step, index) => (
               <div key={step} className="flex gap-3 rounded-xl border border-white/8 bg-black/20 p-4">
@@ -61,7 +61,7 @@ export default function CozyBookingPage() {
             <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-400">Scheduling</p>
             <h2 className="text-2xl font-bold text-white">Schedule your 30-minute consultation.</h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300">
-              Choose a time that works for you and we&apos;ll talk through your website or video project. Calls are 30 minutes on Google Meet, weekdays from 9 a.m. to 5 p.m. CT.
+              Choose a time that works for you and tell us what you want to improve, whether it’s how jobs move through your team, how customers reach you, or a task you’d like to automate. Calls are 30 minutes on Google Meet, weekdays from 9 a.m. to 5 p.m. CT.
             </p>
             <a
               href={bookingUrl}

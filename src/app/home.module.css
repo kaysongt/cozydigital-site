@@ -80,3 +80,25 @@
 @media (prefers-reduced-motion: reduce) {
   .cta { transition: none; }
 }
+
+/* Stable image frame and compact carousel controls keep the primary call-to-action dominant. */
+.capture { aspect-ratio: 2.02; position: relative; background: #e4e9e1; }
+.projectSlide { position: absolute; inset: 0; overflow: hidden; }
+.projectSlide[hidden] { display: none; }
+.projectSlide img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.projectSlide[data-mode="contain"] img { object-fit: contain; object-position: center; }
+.projectSlide[data-mode="cover"] img { object-position: center; }
+.featured .showcaseCaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "details controls" "link controls"; align-items: center; padding-top: 14px; gap: 2px 18px; }
+.projectDetails { grid-area: details; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.projectDetails strong { font-size: .92rem; }
+.projectLink { grid-area: link; color: var(--home-ink); text-decoration: underline; text-underline-offset: 3px; width: fit-content; font-size: .76rem; min-height: 30px; display: inline-flex; align-items: center; gap: 4px; }
+.projectControls { grid-area: controls; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.projectControls button { min-width: 44px; min-height: 44px; border: 1px solid var(--home-line); color: var(--home-ink); background: var(--home-surface); border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.projectControls button:hover { border-color: var(--home-soft); background: var(--home-hero); }
+.projectControls button:focus-visible, .projectLink:focus-visible { outline: 2px solid var(--home-ink); outline-offset: 3px; }
+.projectControls .rotationButton { border-radius: 99px; padding: 0 12px; font-size: .72rem; font-weight: 600; min-width: 62px; }
+.projectCount { font-size: .7rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--home-soft); }
+@media (max-width: 600px) {
+  .featured .showcaseCaption { grid-template-columns: minmax(0, 1fr); grid-template-areas: "details" "controls" "link"; gap: 3px; }
+  .projectControls { justify-self: end; margin-top: 2px; }
+}
