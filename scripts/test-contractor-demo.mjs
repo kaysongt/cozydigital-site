@@ -6,7 +6,7 @@ const artifacts = process.env.CONTRACTOR_QA_ARTIFACTS || '/tmp/cozy-contractor-q
 await mkdir(artifacts, { recursive: true });
 (async()=>{
 const browser=await chromium.launch(process.env.SITE_TEST_BROWSER ? { executablePath: process.env.SITE_TEST_BROWSER } : {});
-const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
 const errors=[];const external=[];
 page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname==='127.0.0.1'||u.protocol==='data:')return route.continue();external.push(u.hostname);return route.abort();});
@@ -16,7 +16,7 @@ await page.waitForFunction(()=>document.fonts.status==='loaded');
 await page.locator('main img').first().evaluate(img => img.decode());
 assert.equal(await page.locator('h1').count(),1);
 assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://cozydigital.org/contractors/');
-assert.equal(await page.getByRole('link',{name:'Book your free strategy call'}).first().getAttribute('href'),'/cozy-booking/');
+assert.equal(await page.getByRole('link',{name:'Book your free strategy call'}).first().getAttribute('href'),'/cozy-booking/#schedule');
 await page.screenshot({path:artifacts+'/desktop.png',fullPage:true});
 await page.getByRole('button',{name:'Attach sample receipt'}).click();
 assert.equal(await page.locator('[aria-label="Sample job expenses"] [aria-live=polite]').innerText(),'$565.32');
@@ -45,7 +45,8 @@ assert((await videoResponse.body()).length>500000,'Video file exists');
 assert.equal(await page.locator('video').getAttribute('poster'),'/contractors/video-poster.webp');
 await page.locator('video').scrollIntoViewIfNeeded();
 for(const width of [320,375,390,768,1024,1440]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width);}
-await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:artifacts+'/mobile.png',fullPage:true});
+await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:artifacts+'/mobile.png',fullPage:true});
+assert.equal(await page.locator('.cozy-chat-launcher').filter({visible:true}).count(),0,'Floating chat should not obscure demo controls');
 assert.equal(errors.length,0,'JS errors '+JSON.stringify(errors));
 const all=await page.request.get(''+origin+'/services/');assert((await all.text()).includes('/contractors/'));
 const sitemap=await page.request.get(''+origin+'/sitemap.xml');assert((await sitemap.text()).includes('https://cozydigital.org/contractors/'));

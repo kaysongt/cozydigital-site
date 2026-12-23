@@ -23,11 +23,11 @@ const capabilities = [
 ];
 
 function CallLink() {
-  return <Link className={styles.cta} href="/cozy-booking/">Book your free strategy call <span aria-hidden="true">↗</span></Link>;
+  return <Link className={styles.cta} href="/cozy-booking/#schedule">Book your free strategy call <span aria-hidden="true">↗</span></Link>;
 }
 
 export default function ContractorsPage() {
-  return <main className={styles.page}>
+  return <main className={styles.page} data-contractor-landing>
     <section className={styles.hero} aria-labelledby="contractor-title">
       <div className={styles.heroInner}>
         <div className={styles.copy}>
