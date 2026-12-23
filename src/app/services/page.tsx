@@ -104,6 +104,15 @@ export default function ServicesPage() {
           </Link>
         </div>
 
+        <div className="mt-6">
+          <Link href="/contractors/" className="group flex flex-col rounded-3xl border border-emerald-400/25 bg-emerald-500/[0.05] p-7 transition-colors hover:border-emerald-400/45">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Construction &amp; Remodeling</p>
+            <h2 className="mt-1.5 text-lg font-black text-white">Run jobs. Not paperwork.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">Explore our contractor-specific websites, project receipt and cost tools, estimating and walkthrough booking workflows through a sample workspace.</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300">Explore contractor solutions <ArrowIcon /></span>
+          </Link>
+        </div>
+
         {/* Free audit callout */}
         <div className="mt-10 flex flex-col items-center gap-3 rounded-3xl border border-white/[0.07] bg-white/[0.02] px-8 py-7 text-center sm:flex-row sm:text-left">
           <div className="flex-1">
