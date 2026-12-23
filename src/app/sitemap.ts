@@ -13,6 +13,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/work/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/contractors/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/ai-search/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/courses/ai-video-prompt-boss/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/courses/", priority: 0.9, changeFrequency: "monthly" },

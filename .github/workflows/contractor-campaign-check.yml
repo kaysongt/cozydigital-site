@@ -1,0 +1,40 @@
+name: Contractor campaign QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/app/contractors/**'
+      - 'public/contractors/**'
+      - 'src/app/services/page.tsx'
+      - 'src/app/sitemap.ts'
+      - 'scripts/test-contractor-demo.mjs'
+      - '.github/workflows/contractor-campaign-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify workflow and responsive layout without external submissions
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory out >/tmp/contractor-server.log 2>&1 &
+          for attempt in $(seq 1 20); do curl --silent --fail http://127.0.0.1:4173/contractors/ >/dev/null && break; sleep 1; done
+          node scripts/test-contractor-demo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contractor-campaign-review
+          path: /tmp/cozy-contractor-qa/
+          if-no-files-found: ignore
+          retention-days: 7

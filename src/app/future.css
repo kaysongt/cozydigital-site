@@ -1268,3 +1268,7 @@ body:has([data-minimal-home]) .cozy-chat-launcher {
 body.future-site .studio-nav[data-landing-header] .studio-nav-inner {
   padding-block: 12px;
 }
+
+/* Keep the contractor campaign focused on its booking CTA and demo controls. */
+body:has([data-contractor-landing]) .cozy-chat-launcher,
+body:has([data-contractor-landing]) [data-public-footer] .footer-audit-promo { display:none; }
