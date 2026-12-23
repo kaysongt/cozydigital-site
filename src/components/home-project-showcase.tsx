@@ -18,7 +18,7 @@ const projects = [
   },
   {
     name: "Zoe Life",
-    category: "Website · Resource library",
+    category: "Resource library · Website",
     address: "zoelifehub.com",
     image: "/images/client-proof/zoe-life-homepage-2026-11-13.jpg",
     alt: "Zoe Life homepage redesigned by Cozy Digital, with an introduction and a portrait of the founders.",
@@ -28,7 +28,7 @@ const projects = [
   },
   {
     name: "Dear Pastor’s Wife",
-    category: "Website · Giving & resources",
+    category: "Giving & resources · Website",
     address: "dearpastorswife.org",
     image: "/images/client-proof/dear-pastors-wife-site.png",
     alt: "Dear Pastor’s Wife public ministry website with navigation for resources, community and giving.",
@@ -38,7 +38,7 @@ const projects = [
   },
   {
     name: "Dr. Alicia Watkins",
-    category: "Website · Booking & commerce",
+    category: "Booking & commerce · Website",
     address: "draliciawatkins.com",
     image: "/images/client-proof/dr-alicia-homepage-2026-10-17.webp",
     alt: "Dr. Alicia Watkins public website featuring therapy, coaching and retreat offerings.",
@@ -58,7 +58,7 @@ const projects = [
   },
   {
     name: "Essential Massage by Mesha",
-    category: "Website · Appointment requests",
+    category: "Appointment requests · Website",
     address: "Essential Massage by Mesha",
     image: "/images/client-proof/mesha-homepage-2026-10-17.webp",
     alt: "Essential Massage by Mesha public website with massage services and appointment request information.",
@@ -74,7 +74,6 @@ export default function HomeProjectShowcase() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
   const project = projects[index];
 
@@ -93,10 +92,10 @@ export default function HomeProjectShowcase() {
   }, []);
 
   useEffect(() => {
-    if (!playing || hovered || focused || !visible) return;
+    if (!playing || hovered || !visible) return;
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % projects.length), intervalMs);
     return () => window.clearInterval(timer);
-  }, [playing, hovered, focused, visible]);
+  }, [playing, hovered, visible]);
 
   function move(direction: number) {
     setPlaying(false);
@@ -111,8 +110,10 @@ export default function HomeProjectShowcase() {
       aria-label="Featured projects"
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
       onPointerLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+      onFocusCapture={(event) => {
+        // Keyboard focus entering the carousel stops automatic rotation until explicit Play.
+        if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible")) setPlaying(false);
+      }}
     >
       <div className={styles.window}>
         <div className={styles.windowBar} aria-hidden="true">
@@ -139,16 +140,16 @@ export default function HomeProjectShowcase() {
         <div className={styles.projectDetails} aria-live={playing ? "off" : "polite"} aria-atomic="true">
           <strong data-featured-project-name>{project.name}</strong>
           <span>{project.category}</span>
-          <Link className={styles.projectLink} href={project.href} aria-label={project.link + ": " + project.name}>{project.link} <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className={styles.projectControls} aria-label="Project carousel controls">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous project">‹</button>
-          <span className={styles.projectCount} aria-label={`Project ${index + 1} of ${projects.length}`}>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-          <button type="button" onClick={() => move(1)} aria-label="Next project">›</button>
+        <div className={styles.projectControls} role="group" aria-label="Project carousel controls">
           <button type="button" className={styles.rotationButton} onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause project rotation" : "Play project rotation"}>
             {playing ? "Pause" : "Play"}
           </button>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous project">‹</button>
+          <span className={styles.projectCount} aria-label={`Project ${index + 1} of ${projects.length}`}>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+          <button type="button" onClick={() => move(1)} aria-label="Next project">›</button>
         </div>
+          <Link className={styles.projectLink} href={project.href} aria-label={project.link + ": " + project.name}>{project.link} <span aria-hidden="true">↗</span></Link>
       </figcaption>
     </figure>
   );

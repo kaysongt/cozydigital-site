@@ -110,8 +110,20 @@ try {
     await page.mouse.move(5, 5);
     await page.locator('h1').click();
     await page.waitForFunction((name) => document.querySelector('[data-featured-project-name]')?.textContent !== name, paused, { timeout: 10000 });
+    // Focus in by keyboard: rotation control must be first and stop until explicit Play.
+    await page.getByRole('link', { name: 'Book your free strategy call', exact: true }).focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await carousel.getByRole('button', { name: 'Play project rotation' }).evaluate(el => el === document.activeElement), true, 'Rotation control is first in carousel tab order');
+    const keyboardPaused = await project.innerText();
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+    assert.equal(await carousel.evaluate(el => el.contains(document.activeElement)), false, 'Keyboard focus left carousel');
+    await page.waitForTimeout(7000);
+    assert.equal(await project.innerText(), keyboardPaused, 'Leaving carousel must not restart rotation');
+    await carousel.getByRole('button', { name: 'Play project rotation' }).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction((name) => document.querySelector('[data-featured-project-name]')?.textContent !== name, keyboardPaused, { timeout: 10000 });
     await ctx.close();
-    checks += 10;
+    checks += 14;
   }
   {
     console.log('Checking navigation, theme and carousel');
