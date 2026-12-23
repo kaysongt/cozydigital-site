@@ -1,0 +1,41 @@
+name: Homepage showcase QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/app/page.tsx'
+      - 'src/app/home.module.css'
+      - 'src/components/home-project-showcase.tsx'
+      - 'scripts/test-site.mjs'
+      - '.github/workflows/homepage-showcase-qa.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify homepage and all site flows
+        timeout-minutes: 6
+        env:
+          HOME_SHOWCASE_SCREENSHOTS: /tmp/cozy-homepage-review
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory out >/tmp/site-server.log 2>&1 &
+          for attempt in $(seq 1 20); do curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/test-site.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-showcase-review
+          path: /tmp/cozy-homepage-review/
+          if-no-files-found: ignore
+          retention-days: 7

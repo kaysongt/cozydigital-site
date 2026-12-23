@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Services | Cozy Digital",
   description:
-    "Website design and AI video production by Cozy Digital, with ongoing site care, content, search visibility, and booking systems for service businesses.",
+    "AI implementation, automation, custom business software, websites and AI video production by Cozy Digital, with ongoing support.",
   alternates: { canonical: "https://cozydigital.org/services/" },
 };
 
@@ -18,6 +18,16 @@ export const metadata: Metadata = {
 // Plans and what's included in each live in the Client Hub, so nothing here
 // commits to a price, a timeline, or a result.
 const capabilities = [
+  {
+    label: "AI implementation",
+    title: "Put AI to work in your daily operations",
+    body: "We review repetitive workflows, identify where AI can help, and build around your existing tools. We define human review and access boundaries before connecting business data.",
+  },
+  {
+    label: "Custom business systems",
+    title: "Make the work easier to manage",
+    body: "From project dashboards to receipt tracking and intake, we design the tools your team needs. We start with the actual process and test it with realistic examples.",
+  },
   {
     label: "Websites & landing pages",
     title: "Websites built around your business",
@@ -74,9 +84,9 @@ export default function ServicesPage() {
         {/* Header */}
         <div className="mb-16 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-cyan-400">Services</p>
-          <h1 className="text-4xl font-black text-white md:text-5xl">Website building. AI video production.</h1>
+          <h1 className="text-4xl font-black text-white md:text-5xl">AI, automation and systems that fit your business.</h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-zinc-400">
-            Bring us a website project, a video idea, or both. Quincy and Kayson work with you from the first brief through delivery, with content and ongoing support available as you need them.
+            Tell us what your team spends too much time doing. Quincy and Kayson help you find practical ways to use AI, connect your tools, and build systems around how you work.
           </p>
         </div>
 

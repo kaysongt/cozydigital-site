@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdir } from 'node:fs/promises';
+import { readdir, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 const origin = process.env.SITE_TEST_ORIGIN || 'http://127.0.0.1:4173';
 const endpoint = 'https://hub.cozydigital.org/api/webhook/lead';
@@ -44,14 +44,14 @@ try {
     await visit(page, '/');
     const hero = page.locator('[data-minimal-home] section').first();
     const cta = page.getByRole('link', { name: 'Book your free strategy call', exact: true });
-    assert.equal(await hero.locator('a, button').count(), 1, 'Only one hero action');
+    assert.equal(await hero.locator(':scope > div:first-child a, :scope > div:first-child button').count(), 1, 'Only one hero action');
     assert.equal(await cta.count(), 1);
     assert.equal(await page.locator('.studio-nav-primary, .footer-audit-promo, .cozy-chat-launcher').filter({ visible: true }).count(), 0);
     const box = await cta.boundingBox();
     assert.ok(box.height >= 44 && box.y + box.height < height, 'Comfortable target above the fold');
     assert.ok(Math.abs(box.x + box.width / 2 - width / 2) < 2, 'Centred action');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'No horizontal overflow');
-    await hero.locator('img').evaluate(img => img.decode());
+    await hero.locator('[data-project-preview] img:visible').evaluate(img => img.decode());
     await cta.focus();
     await page.keyboard.press('Enter');
     await page.waitForURL('**/cozy-booking/#schedule');
@@ -62,6 +62,56 @@ try {
       entry[2]?.cta_location === 'homepage_hero').length), 1, 'One intent event; no booking claim');
     checks++;
     await ctx.close();
+  }
+  {
+    console.log('Checking featured project rotation and motion preferences');
+    const names = ['Contractor workspace', 'Zoe Life', 'Dear Pastor’s Wife', 'Dr. Alicia Watkins', 'Dr. Boyce Watkins', 'Essential Massage by Mesha'];
+    for (const width of [1440, 390]) {
+      const { ctx, page } = await context(width);
+      await visit(page, '/');
+      const carousel = page.getByRole('region', { name: 'Featured projects' });
+      const project = carousel.locator('[data-featured-project-name]');
+      const image = carousel.locator('[data-project-preview] img:visible');
+      assert.equal(await project.innerText(), names[0]);
+      assert.equal(await carousel.getByRole('button', { name: 'Play project rotation' }).isVisible(), true, 'Reduced motion defaults to paused');
+      for (let i = 0; i < names.length; i++) {
+        assert.equal(await project.innerText(), names[i]);
+        assert.equal(await image.count(), 1);
+        await image.evaluate(img => img.decode());
+        assert.ok(await carousel.getByRole('link').getAttribute('href'));
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'No horizontal overflow on any slide');
+        if (process.env.HOME_SHOWCASE_SCREENSHOTS && i === 0) {
+          const folder = process.env.HOME_SHOWCASE_SCREENSHOTS;
+          await mkdir(folder, { recursive: true });
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          await page.screenshot({ path: folder + '/' + (width === 1440 ? 'desktop' : 'mobile') + '.png', fullPage: true, animations: 'disabled' });
+        }
+        await carousel.getByRole('button', { name: 'Next project' }).click();
+      }
+      assert.equal(await project.innerText(), names[0], 'Wraps forward');
+      await carousel.getByRole('button', { name: 'Previous project' }).click();
+      assert.equal(await project.innerText(), names.at(-1), 'Wraps backward');
+      await ctx.close();
+    }
+    const { ctx, page } = await context(1440, 'no-preference');
+    await visit(page, '/');
+    const carousel = page.getByRole('region', { name: 'Featured projects' });
+    const project = carousel.locator('[data-featured-project-name]');
+    await page.mouse.move(5, 5);
+    await carousel.getByRole('button', { name: 'Pause project rotation' }).waitFor();
+    await page.waitForFunction(() => document.querySelector('[data-featured-project-name]')?.textContent === 'Zoe Life', undefined, { timeout: 10000 });
+    await carousel.getByRole('button', { name: 'Pause project rotation' }).click();
+    await page.mouse.move(5, 5);
+    await page.locator('h1').click();
+    const paused = await project.innerText();
+    await page.waitForTimeout(7000);
+    assert.equal(await project.innerText(), paused, 'Explicit pause persists after leaving carousel');
+    await carousel.getByRole('button', { name: 'Play project rotation' }).click();
+    await page.mouse.move(5, 5);
+    await page.locator('h1').click();
+    await page.waitForFunction((name) => document.querySelector('[data-featured-project-name]')?.textContent !== name, paused, { timeout: 10000 });
+    await ctx.close();
+    checks += 10;
   }
   {
     console.log('Checking navigation, theme and carousel');
