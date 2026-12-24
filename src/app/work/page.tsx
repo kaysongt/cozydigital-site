@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Selected Work | Cozy Digital",
   description:
-    "Website design, development, and AI video production by Quincy and Kayson. View our work and talk directly with the founders of Cozy Digital.",
+    "Custom business systems, website design, automation, and AI video production by Quincy and Kayson. View our work and talk directly with the founders of Cozy Digital.",
   alternates: { canonical: "https://cozydigital.org/work/" },
 };
 const filmCount = SELECTED_FILMS.length;
@@ -32,7 +32,35 @@ const projects: {
   copy: string;
   href: string | null;
   status: string;
+  displayStatus?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
 }[] = [
+  {
+    id: "ae-talley",
+    name: "A E Talley Construction",
+    type: "Construction operations",
+    proof: "Custom job management app demo",
+    image: "/images/client-proof/ae-talley-jobs-demo-2026-12-23.webp",
+    alt: "Synthetic Talley job management demo with job stages, next steps, crew owners and example prices.",
+    width: 1360, height: 675,
+    copy: "A custom workspace for organizing jobs, drafting estimates, planning tasks, and reviewing crew workload. The public walkthrough uses fictional records.",
+    href: "/talley-app-demo/",
+    status: "Explore demo",
+    displayStatus: "Demo",
+  },
+  {
+    id: "creek-health",
+    name: "Creek Health",
+    type: "Home care inquiries",
+    proof: "Public information and direct contact",
+    image: "/images/client-proof/creek-health-homepage-2026-12-23.webp",
+    width: 1333, height: 757,
+    copy: "A welcoming, accessible website that helps families learn about home care options and contact the team with general questions.",
+    href: "https://creekhomehealth.com/",
+    status: "Visit website",
+  },
   {
     id: "zoe-life",
     name: "Zoe Life",
@@ -138,9 +166,9 @@ export default function WorkPage() {
         <div className="future-section-head">
           <p className="future-label">COZY DIGITAL / PORTFOLIO</p>
           <h1 id="portfolio-heading" className="text-5xl sm:text-7xl">Selected work.</h1>
-          <p>Client websites and films made by our studio.</p>
+          <p>Custom systems, client websites and films made by our studio.</p>
           <div className="flex flex-wrap justify-between gap-3">
-            <a className="future-text-link" href="#client-work">Websites ↓</a>
+            <a className="future-text-link" href="#client-work">Systems &amp; websites ↓</a>
             <a className="future-text-link" href="#ai-video">Client films ↓</a>
           </div>
         </div>
@@ -151,8 +179,8 @@ export default function WorkPage() {
         aria-labelledby="web-heading"
       >
         <div className="future-section-head">
-          <p className="future-label">01 / WEB</p>
-          <h2 id="web-heading">Websites we’ve built.</h2>
+          <p className="future-label">01 / SYSTEMS &amp; WEB</p>
+          <h2 id="web-heading">Systems and websites we’ve built.</h2>
           <p>
             Every project starts with the business: what you offer, who it is
             for, and what visitors need to do.
@@ -164,16 +192,16 @@ export default function WorkPage() {
               <div className="future-project-image">
                 <Image
                   src={project.image}
-                  alt={`${project.name} website homepage built by Cozy Digital`}
-                  width={1200}
-                  height={900}
+                  alt={project.alt ?? `${project.name} website homepage built by Cozy Digital`}
+                  width={project.width ?? 1200}
+                  height={project.height ?? 900}
                   sizes="(min-width: 800px) 50vw, 100vw"
                 />
               </div>
               <div className="future-project-meta">
                 <span className="future-label">{project.type}</span>
                 <span className="future-fine">
-                  {project.href ? "Live" : "In progress"}
+                  {project.displayStatus ?? (project.href ? "Live" : "In progress")}
                 </span>
               </div>
               <h3>{project.name}</h3>

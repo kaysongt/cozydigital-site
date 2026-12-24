@@ -65,8 +65,8 @@ try {
   }
   {
     console.log('Checking featured project rotation and motion preferences');
-    const names = ['Contractor workspace', 'Zoe Life', 'Dear Pastor’s Wife', 'Dr. Alicia Watkins', 'Dr. Boyce Watkins', 'Essential Massage by Mesha'];
-    for (const width of [1440, 390]) {
+    const names = ['Contractor workspace', 'A E Talley Construction', 'Creek Health', 'Zoe Life', 'Dear Pastor’s Wife', 'Dr. Alicia Watkins', 'Dr. Boyce Watkins', 'Essential Massage by Mesha'];
+    for (const width of [1440, 390, 320]) {
       const { ctx, page } = await context(width);
       await visit(page, '/');
       const carousel = page.getByRole('region', { name: 'Featured projects' });
@@ -74,17 +74,33 @@ try {
       const image = carousel.locator('[data-project-preview] img:visible');
       assert.equal(await project.innerText(), names[0]);
       assert.equal(await carousel.getByRole('button', { name: 'Play project rotation' }).isVisible(), true, 'Reduced motion defaults to paused');
+      const initialPreview = await carousel.locator('[data-project-preview]').boundingBox();
       for (let i = 0; i < names.length; i++) {
         assert.equal(await project.innerText(), names[i]);
         assert.equal(await image.count(), 1);
         await image.evaluate(img => img.decode());
-        assert.ok(await carousel.getByRole('link').getAttribute('href'));
+        const href = await carousel.getByRole('link').getAttribute('href');
+        assert.ok(href);
+        if (i === 1) assert.equal(href, '/work/#ae-talley');
+        if (i === 2) assert.equal(href, '/work/#creek-health');
+        const frame = await carousel.locator('[data-project-preview]').boundingBox();
+        assert.equal(frame.width, initialPreview.width, 'Preview width is stable across projects');
+        assert.equal(frame.height, initialPreview.height, 'Preview height is stable across projects');
+        const hit = await carousel.getByRole('link').boundingBox();
+        assert.ok(hit.height >= 44, 'Project link has comfortable touch target');
+        for (const button of await carousel.getByRole('button').all()) {
+          const b = await button.boundingBox();
+          assert.ok(b.width >= 44 && b.height >= 44, 'Navigation button has comfortable touch target');
+        }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'No horizontal overflow on any slide');
-        if (process.env.HOME_SHOWCASE_SCREENSHOTS && i === 0) {
+        if (process.env.HOME_SHOWCASE_SCREENSHOTS) {
           const folder = process.env.HOME_SHOWCASE_SCREENSHOTS;
           await mkdir(folder, { recursive: true });
-          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-          await page.screenshot({ path: folder + '/' + (width === 1440 ? 'desktop' : 'mobile') + '.png', fullPage: true, animations: 'disabled' });
+          await carousel.screenshot({ path: folder + '/' + width + '-slide-' + (i + 1) + '.png', animations: 'disabled' });
+          if (i === 0) {
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            await page.screenshot({ path: folder + '/' + width + '-homepage.png', fullPage: true, animations: 'disabled' });
+          }
         }
         await carousel.getByRole('button', { name: 'Next project' }).click();
       }
@@ -99,7 +115,7 @@ try {
     const project = carousel.locator('[data-featured-project-name]');
     await page.mouse.move(5, 5);
     await carousel.getByRole('button', { name: 'Pause project rotation' }).waitFor();
-    await page.waitForFunction(() => document.querySelector('[data-featured-project-name]')?.textContent === 'Zoe Life', undefined, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('[data-featured-project-name]')?.textContent === 'A E Talley Construction', undefined, { timeout: 10000 });
     await carousel.getByRole('button', { name: 'Pause project rotation' }).click();
     await page.mouse.move(5, 5);
     await page.locator('h1').click();
@@ -145,6 +161,10 @@ try {
     assert.equal(await page.locator('html').evaluate(e => e.classList.contains('light')), false);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await visit(page, '/work/#client-work');
+    assert.match(await page.locator('#ae-talley').innerText(), /Demo/);
+    assert.match(await page.locator('#ae-talley').innerText(), /fictional records/);
+    assert.equal(await page.locator('#ae-talley a').getAttribute('href'), '/talley-app-demo/');
+    assert.equal(await page.locator('#creek-health a').getAttribute('href'), 'https://creekhomehealth.com/');
     await page.getByRole('button', { name: 'Next design', exact: true }).click();
     assert.match(await page.locator('.design-carousel-caption').innerText(), /Dew Theory/);
     await page.getByRole('button', { name: 'Show Orbit', exact: true }).click();
