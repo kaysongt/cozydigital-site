@@ -17,6 +17,26 @@ const projects = [
     link: "Try the demo",
   },
   {
+    name: "A E Talley Construction",
+    category: "Project operations · App demo",
+    address: "A E Talley / Demo workspace",
+    image: "/images/client-proof/ae-talley-jobs-demo-2026-12-23.webp",
+    alt: "A E Talley’s demo job management app showing fictional jobs, stages, next steps, crew owners and sample estimate values.",
+    width: 1360, height: 675, mode: "contain",
+    href: "/work/#ae-talley",
+    link: "View project",
+  },
+  {
+    name: "Creek Health",
+    category: "Care inquiries · Website",
+    address: "creekhomehealth.com",
+    image: "/images/client-proof/creek-health-homepage-2026-12-23.webp",
+    alt: "Creek Home Health’s public homepage with its teal branding, family-centered care information, contact action and illustrative photo.",
+    width: 1333, height: 757, mode: "top",
+    href: "/work/#creek-health",
+    link: "View project",
+  },
+  {
     name: "Zoe Life",
     category: "Resource library · Website",
     address: "zoelifehub.com",
@@ -118,7 +138,7 @@ export default function HomeProjectShowcase() {
       <div className={styles.window}>
         <div className={styles.windowBar} aria-hidden="true">
           <span className={styles.dots}><i /><i /><i /></span>
-          <span>{project.address}</span>
+          <span className={styles.windowAddress}>{project.address}</span>
           <span className={styles.barSpacer} />
         </div>
         <div className={styles.capture} data-project-preview>
@@ -130,7 +150,7 @@ export default function HomeProjectShowcase() {
                 width={item.width}
                 height={item.height}
                 sizes="(max-width: 600px) 92vw, (max-width: 1040px) 90vw, 920px"
-                {...(i === 0 ? { priority: true } : { loading: "eager" as const })}
+                {...(i === 0 ? { priority: true } : { loading: i === index || i === (index + 1) % projects.length || i === (index + projects.length - 1) % projects.length ? "eager" as const : "lazy" as const })}
               />
             </div>
           ))}
